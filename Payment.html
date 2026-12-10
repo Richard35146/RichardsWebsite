@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Much Loved Films - Payment</title>
+
+    <link href="styles.css" rel="stylesheet" type="text/css">
+</head>
+
+<body class="payment-page">>
+
+    <div class="image-container">
+
+        <img class="banner" src="images/banner.jpeg"
+        alt="Much Loved Films banner">
+
+        <div class="navbar">
+
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="AboutUs.html" class="nav-link">About Us</a>
+            <a href="Contact.html" class="nav-link">Contact Us</a>
+            <a href="Product.html" class="nav-link">Products</a>
+            <a href="shoppingcart.html" class="nav-link">Shop</a>
+
+        </div>
+
+        
+    </div>
+
+    <!-- PAYMENT SECTION -->
+
+    <div class="payment">
+
+        <h1>Secure Checkout</h1>
+
+        <h2>Your Order</h2>
+
+        <ul id="orderList"></ul>
+
+        <p>
+            Number of films:
+            <span id="orderCopies">0</span>
+        </p>
+
+        <h2>
+            Order Total:
+            <span id="orderTotal">£0.00</span>
+        </h2>
+
+    </div>
+
+    <!-- CUSTOMER DETAILS -->
+
+    <div class="customer-details">
+
+        <h2>Customer Details</h2>
+
+        <form id="paymentForm">
+
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName"
+            name="firstName" required>
+
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName"
+            name="lastName" required>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email"
+            name="email" required>
+
+            <label for="address">House Number and Street:</label>
+            <input type="text" id="address"
+            name="address" required>
+
+            <label for="town">Town / City:</label>
+            <input type="text" id="town"
+            name="town" required>
+
+            <label for="postcode">Postcode:</label>
+            <input type="text" id="postcode"
+            name="postcode" required>
+
+
+
+            <!-- PAYMENT METHOD -->
+
+            <h2>Choose Your Payment Method</h2>
+
+            <div class="payment-method">
+
+            <label>
+                <input type="radio"
+                name="paymentMethod"
+                value="card"
+                required>
+
+                Debit / Credit Card
+                (Visa / Mastercard)
+
+            </label>
+
+            <br><br>
+
+            <label>
+            <input type="radio"
+                name="paymentMethod"
+                value="paypal">
+
+                PayPal
+
+            </label>
+
+            </div>
+
+        <p>
+        Your payment will be processed securely
+        through your chosen payment provider.
+        </p>
+
+
+            <button type="submit" class="payment-btn">
+                Continue to Payment
+            </button>
+
+            <p id="paymentMessage"></p>
+
+        </form>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        let films = JSON.parse(
+            localStorage.getItem('films') || '[]'
+        );
+
+        let total = localStorage.getItem('total') || '0.00';
+
+        let copies = localStorage.getItem('copies') || '0';
+
+        let orderList = document.getElementById('orderList');
+
+        films.forEach(function(film) {
+
+            let item = document.createElement('li');
+
+            item.innerText = film.name + ' - £' +
+                Number(film.price).toFixed(2);
+
+            orderList.appendChild(item);
+
+        });
+
+        document.getElementById('orderTotal').innerText =
+            '£' + Number(total).toFixed(2);
+
+        document.getElementById('orderCopies').innerText = copies;
+
+
+        document.getElementById('paymentForm')
+                .addEventListener('submit', function(event) {
+
+                event.preventDefault();
+
+            let method = document.querySelector(
+        'input[name="paymentMethod"]:checked'
+    );
+
+            if (!method) {
+                alert('Please select a payment method.');
+            return;
+    }
+
+            let message = document.getElementById(
+            'paymentMessage'
+    );
+
+    if (method.value === 'card') {
+
+        message.innerText =
+        'Thank you! You have selected Debit / Credit Card. In a real website, you would now proceed to secure card payment.';
+
+    } else {
+
+        message.innerText =
+        'Thank you! You have selected PayPal. In a real website, you would now proceed to PayPal.';
+
+    }
+
+});
+
+    </script>
+
+        <div class="slogan">
+
+            <h2>Much Loved Films</h2>
+
+            <p>We don't just sell films, we love films!</p>
+
+        </div>
+
+
+    </body>
+
+</html>
+

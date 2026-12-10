@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width,
+    initial-scale=1.0">
+
+    <title>Much Loved Films - Home</title>
+
+    <link href="styles.css" rel="stylesheet"
+    type="text/css">
+
+</head>
+
+<body>
+    
+    <div class="image-container">
+
+        <img class="banner" src="images/banner.jpeg"
+        alt="Much Loved Films banner">
+
+    </div>
+
+    
+    <div class="navbar">
+
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="AboutUs.html" class="nav-link">AboutUs</a>
+      <a href="Contact.html" class="nav-link">ContactUs</a>
+      <a href="Product.html" class="nav-link">Products</a>
+      <a href="shoppingcart.html" class="nav-link">Shop</a>
+    </div>
+
+    <div class="scrolling-message">
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+        🎬 Much Loved Films! brings you some of the best 
+         DVDs and Blu-rays you can buy to make your collection even better 
+         Great films, Great prices, Fast service straight to your Door.
+        🎬
+        </marquee>
+</div>
+
+
+</div>
+
+    <div class="home-container">
+
+        <h2>Welcome to Much Loved Films</h2>
+
+        <p>
+            Discover our collection of much-loved films
+            on DVD and Blu-ray. We are passionate about
+            bringing great entertainment to every home.
+            browse click buy, 
+            your one shop to a better collection.
+        </p>
+
+    </div>
+        <div class="scrolling-message2">
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+        🎬 Special Offer for first time buyer's...
+        buy 1 get 1 half price... 🎬
+        ...Keep and eye out for more offers soon...
+        Contact us for our Newsletter via the Contact Us Page...
+        </marquee>
+        </div>
+
+       
+
+    </div>
+
+       
+    <div class="home-music">
+
+    <p>🎵 Enjoy our film soundtrack and Merry Christmas and a Happy New Year 🎵</p>
+
+    <audio id="homeSound"
+        src="audio/ambient-winter-wonderland-.mp3">
+    </audio>
+
+    <button onclick="document.getElementById('homeSound').play()">
+        Play Music
+    </button>
+
+    <button onclick="document.getElementById('homeSound').pause()">
+        Stop Music
+    </button>
+
+    <br><br>
+
+    <label for="volumeControl">🔊 Music Volume:</label>
+
+    <input
+        type="range"
+        id="volumeControl"
+        min="0"
+        max="100"
+        value="50"
+        oninput="
+            document.getElementById('homeSound').volume = this.value / 100;
+            document.getElementById('volumeValue').textContent = this.value + '%';
+        "
+    >
+
+        <span id="volumeValue">50%</span>
+
+        </div>
+
+        <script>
+        document.getElementById('homeSound').volume = 0.5;
+        </script>
+
+    
+        <!-- Customer Testimonials -->
+
+        
+<!-- Customer Testimonials -->
+
+<div class="testimonials">
+
+    <h2>What Our Customers Say</h2>
+
+    <p class="testimonial-intro">
+        We love hearing from our customers!
+        Here is what people think about Much Loved Films.
+    </p>
+
+    <div class="testimonial-container">
+
+        <div class="testimonial-card">
+
+            <div class="stars">★★★★★</div>
+
+            <p>
+                "Great selection of films and excellent prices.
+                My DVD arrived quickly and was packaged really well.
+                Will definitely shop again!"
+            </p>
+
+            <h3>Sarah M.</h3>
+            <span>Happy Customer</span>
+
+        </div>
+
+        <div class="testimonial-card">
+
+            <div class="stars">★★★★★</div>
+
+            <p>
+                "Fantastic service from start to finish.
+                Easy to order, great communication and a brilliant
+                range of films to choose from."
+            </p>
+
+            <h3>John R.</h3>
+            <span>Happy Customer</span>
+
+        </div>
+
+        <div class="testimonial-card">
+
+            <div class="stars">★★★★★</div>
+
+            <p>
+                "Really pleased with my purchase.
+                Great value for money and fast delivery.
+                Highly recommended!"
+            </p>
+
+            <h3>Emma T.</h3>
+            <span>Happy Customer</span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Company Slogan -->
+
+<div class="slogan">
+
+    <h2>Much Loved Films</h2>
+
+    <p>We don't just sell films, we love films!</p>
+
+</div>
+
+</body>
+</html>

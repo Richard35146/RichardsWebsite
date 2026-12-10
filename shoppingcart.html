@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+    <HEAD>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,     initial-scale=1.0"> 
+        <title>shoppingcart</title>
+        <link href="styles.css" rel="stylesheet"         type="text/css">
+        <title>Much Loved Films </title>>
+
+        <link href="styles.css" rel="stylesheet" type="text/css">
+    </HEAD>    
+    <body>
+        <div class="image-container">
+        <img class="banner" src="images/banner.jpeg" alt="banner">
+
+        <div class="navbar">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="AboutUs.html" class="nav-link">AboutUs</a>
+        <a href="Contact.html" class="nav-link">ContactUs</a>
+        <a href="Product.html" class="nav-link">Products</a>
+        <a href="shoppingcart.html" class="nav-link">Shop</a>
+    </div>   
+        
+    <div class="cart">
+        <h1>Shopping Cart</h1>
+        
+
+    </form>
+
+
+
+
+      <div class="item">
+                <img src="Images/bladerunner2049.jpg" alt="bladerunner2049">
+                <span>bladerunner2049</span>
+                <span>£10.00</span>
+                <button onclick="addToCart(10, 'Blade Runner 2049')">Add to Cart</button>
+    </div>
+
+        <div class="item">
+                <img src="Images/shaunofthedead.jpg" alt="shaunofthedead">
+                <span>shaunofthedead</span>
+                <span>£10.00</span>
+                <button onclick="addToCart(10, 'Shaun of the Dead')">Add to Cart</button>
+    </div>
+
+        <div class="item">
+                <img src="Images/sabotage.jpg" alt="Sabotage">
+                <span>Sabotage</span>
+                <span>£10.00</span>
+                <button onclick="addToCart(10, 'Sabotage')">Add to Cart</button>
+    </div>
+
+
+        <div class="item">
+                <img src="Images/RogueOneAStarWarsStory.jpg" alt="RogueOneAStarWarsStory">
+                <span>RogueOneAStarWarsStory</span>
+                <span>£10.00</span>
+                <button onclick="addToCart(10, 'Rogue One: A Star Wars Story')">Add to Cart</button>
+    </div>
+
+
+        <div class="item">
+                <img src="Images/GuardiansOfTheGalaxy.jpg" alt="GuardiansOfTheGalaxy">
+                <span>GuardiansOfTheGalaxy</span>
+                <span>£10.00</span>
+                <button onclick="addToCart(10, 'Guardians of the Galaxy')">Add to Cart</button>
+    </div>
+
+
+        <div class="item">
+                <img src="Images/Avatar.jpg" alt="Avatar">
+                <span>Avatar</span>
+                <span>£10.00</span>
+                <button onclick="addToCart(10, 'Avatar')">Add to Cart</button>
+        </div>
+
+
+            <div class="total">
+                Copies added: <span id="copies">0</span>
+                <br>
+
+                <p>Films selected:</p>
+                <ul id="filmList"></ul>
+
+                Total: <span id="total">£0.00</span>
+            </div>
+
+              <button class="payment-btn"
+                onclick="window.location.href='payment.html'">
+                Complete Payment
+              </button>
+
+              <button class="clear-btn"
+                onclick="clearTotal()">
+                Clear Total
+              </button>
+
+
+        <body>
+
+            <!-- Your banner and navigation -->
+
+            <!-- Your shopping cart heading -->
+
+            <!-- Your film items (Blade Runner, Shaun of the Dead, etc.) -->
+
+            <!-- Your total display -->
+
+            <!-- Your audio element -->
+                <audio id="cartSound"
+                    src="audio/Crisp_Button_Click_DailySounds.mp3"
+                    preload="auto"></audio>
+
+                <audio id="clearSound"
+                    src="audio/Cleartotal.mp3"
+                    preload="auto"></audio>
+
+            <!-- Your JavaScript -->
+            
+            <script>
+               
+                let total = 0;
+                let copies = 0;
+                let films = [];
+
+                function addToCart(price, filmName) {
+
+                total += price;
+                copies++;
+
+                films.push({
+                name: filmName,
+                price: price
+            });
+
+            updateCart();
+
+                var sound = document.getElementById('cartSound');
+                sound.currentTime = 0;
+                sound.play();
+            }
+
+                function updateCart() {
+
+                document.getElementById('total').innerText =
+                '£' + total.toFixed(2);
+
+                document.getElementById('copies').innerText = copies;
+
+                var filmList = document.getElementById('filmList');
+                filmList.innerHTML = '';
+
+                films.forEach(function(film) {
+                var newFilm = document.createElement('li');
+                newFilm.innerText = film.name + ' - £' +
+                film.price.toFixed(2);
+                filmList.appendChild(newFilm);
+            });
+
+                localStorage.setItem('films', JSON.stringify(films));
+                localStorage.setItem('total', total.toFixed(2));
+                localStorage.setItem('copies', copies);
+            }
+
+                function clearTotal() {
+
+                total = 0;
+                copies = 0;
+                films = [];
+
+                updateCart();
+
+                var sound = document.getElementById('clearSound');
+                sound.currentTime = 0;
+                sound.play();
+            }
+
+            
+            </script>
+
+
+        </body>
+
+
+
+
+            <!-- Company slogan -->
+            <div class="slogan">
+
+            <h2>Much Loved Films</h2>
+
+            <p>We don't just sell films, we love films!</p>
+
+        </div>
+
+    </body>
+</HTML>
